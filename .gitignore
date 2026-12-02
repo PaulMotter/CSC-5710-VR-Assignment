@@ -1,0 +1,17 @@
+# Dependencies (installed via npm, only used for editor autocomplete/types)
+node_modules/
+
+# npm/logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Note: vendor/ is intentionally NOT ignored.
+vendor/
+# It holds the local three.js / Rapier copies the app loads at runtime.

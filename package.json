@@ -1,0 +1,26 @@
+{
+  "name": "csc-5710-vr-assignment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PaulMotter/CSC-5710-VR-Assignment.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PaulMotter/CSC-5710-VR-Assignment/issues"
+  },
+  "homepage": "https://github.com/PaulMotter/CSC-5710-VR-Assignment#readme",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.17.3",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0"
+  }
+}

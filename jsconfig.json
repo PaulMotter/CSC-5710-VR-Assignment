@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "module": "ESNext",
+        "target": "ESNext",
+        "moduleResolution": "node",
+        "checkJs": false,
+        "allowJs": true,
+        "baseUrl": ".",
+        "paths": {
+            "three": ["./node_modules/@types/three/src/Three.d.ts"],
+            "three/addons/*": ["./node_modules/@types/three/examples/jsm/*"],
+            "rapier": ["./node_modules/@dimforge/rapier3d-compat/rapier.d.ts"]
+        }
+    },
+    "include": ["js/**/*.js"],
+    "exclude": ["node_modules", "vendor"]
+}

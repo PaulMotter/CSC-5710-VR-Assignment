@@ -1,0 +1,47 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background-color: #101010;
+    color: #fff;
+    font-family: Monospace, monospace;
+    font-size: 13px;
+    line-height: 24px;
+}
+
+canvas {
+    display: block;
+}
+
+a {
+    color: #ff0;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#info {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+#info a {
+    pointer-events: auto;
+}
