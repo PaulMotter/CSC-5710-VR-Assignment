@@ -49,7 +49,7 @@
             let camera, scene, renderer;
             let controller1, controller2;
             // DONE keyboard support.
-            let keyboard;
+            // let keyboard;
             let controllerGrip1, controllerGrip2;
 
             // DONE added boxes
@@ -74,8 +74,8 @@
                 // Virtual "controller" driven by the mouse so you can shoot on desktop.
                 // Using an Object3D gives it .position, .quaternion and .userData, exactly
                 // like the real XR controllers, so handleController() works on it unchanged.
-                keyboard = new THREE.Object3D();
-                scene.add(keyboard);
+                // keyboard = new THREE.Object3D();
+                // scene.add(keyboard);
 
                 camera = new THREE.PerspectiveCamera(
                     50,
@@ -161,27 +161,27 @@
                 scene.add(controller2);
 
                 // DONE adding keyboard
-                keyboard.onSelectStart = onSelectStart;
-                keyboard.onSelectEnd = onSelectEnd;
+                // keyboard.onSelectStart = onSelectStart;
+                // keyboard.onSelectEnd = onSelectEnd;
                 // Spacebar acts like the controller trigger. Key events are listened for on
                 // window because a <canvas> doesn't receive them unless focused.
-                window.addEventListener("keydown", (event) => {
-                    if (event.code !== "Space") return;
-                    event.preventDefault(); // stop the page from scrolling on space
-                    if (event.repeat) return; // ignore auto-repeat while held
-                    keyboard.onSelectStart();
-                });
-                window.addEventListener("keyup", (event) => {
-                    if (event.code !== "Space") return;
-                    event.preventDefault();
-                    keyboard.onSelectEnd();
-                });
-
-                window.addEventListener("keydown", (event) => {
-                    if (event.code === "KeyR") {
-                        resetScene();
-                    }
-                });
+                // window.addEventListener("keydown", (event) => {
+                // if (event.code !== "Space") return;
+                // event.preventDefault(); // stop the page from scrolling on space
+                // if (event.repeat) return; // ignore auto-repeat while held
+                // keyboard.onSelectStart();
+                // });
+                // window.addEventListener("keyup", (event) => {
+                // if (event.code !== "Space") return;
+                // event.preventDefault();
+                // keyboard.onSelectEnd();
+                // });
+                //
+                // window.addEventListener("keydown", (event) => {
+                // if (event.code === "KeyR") {
+                // resetScene();
+                // }
+                // });
 
                 // The XRControllerModelFactory will automatically fetch controller models
                 // that match what the user is holding as closely as possible. The models
@@ -474,9 +474,9 @@
                 handleController(controller2);
 
                 // Mouse shooting: fire from the camera's current view.
-                camera.getWorldPosition(keyboard.position);
-                camera.getWorldQuaternion(keyboard.quaternion);
-                handleController(keyboard);
+                // camera.getWorldPosition(keyboard.position);
+                // camera.getWorldQuaternion(keyboard.quaternion);
+                // handleController(keyboard);
 
                 renderer.render(scene, camera);
             }
