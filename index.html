@@ -30,8 +30,8 @@
         <script type="importmap">
             {
                 "imports": {
-                    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+                    "three": "../build/three.module.js",
+                    "three/addons/": "./jsm/"
                 }
             }
         </script>
@@ -48,18 +48,9 @@
 
             let camera, scene, renderer;
             let controller1, controller2;
-            // DONE keyboard support.
-            // let keyboard;
             let controllerGrip1, controllerGrip2;
 
-            // DONE added boxes
-            let room, spheres, boxes, physics;
-
-            let rows = 19;
-            let size = 0.2;
-            let spacingY = 0.0;
-            let spacingx = 0.03;
-
+            let room, spheres, physics;
             const velocity = new THREE.Vector3();
 
             let count = 0;
@@ -70,12 +61,6 @@
             function init() {
                 scene = new THREE.Scene();
                 scene.background = new THREE.Color(0x505050);
-
-                // Virtual "controller" driven by the mouse so you can shoot on desktop.
-                // Using an Object3D gives it .position, .quaternion and .userData, exactly
-                // like the real XR controllers, so handleController() works on it unchanged.
-                // keyboard = new THREE.Object3D();
-                // scene.add(keyboard);
 
                 camera = new THREE.PerspectiveCamera(
                     50,
@@ -137,8 +122,6 @@
                 controller1 = renderer.xr.getController(0);
                 controller1.addEventListener("selectstart", onSelectStart);
                 controller1.addEventListener("selectend", onSelectEnd);
-                // Grip/squeeze button resets the scene.
-                controller1.addEventListener("squeezestart", resetScene);
                 controller1.addEventListener("connected", function (event) {
                     this.add(buildController(event.data));
                 });
@@ -150,8 +133,6 @@
                 controller2 = renderer.xr.getController(1);
                 controller2.addEventListener("selectstart", onSelectStart);
                 controller2.addEventListener("selectend", onSelectEnd);
-                // Grip/squeeze button resets the scene.
-                controller2.addEventListener("squeezestart", resetScene);
                 controller2.addEventListener("connected", function (event) {
                     this.add(buildController(event.data));
                 });
@@ -159,29 +140,6 @@
                     this.remove(this.children[0]);
                 });
                 scene.add(controller2);
-
-                // DONE adding keyboard
-                // keyboard.onSelectStart = onSelectStart;
-                // keyboard.onSelectEnd = onSelectEnd;
-                // Spacebar acts like the controller trigger. Key events are listened for on
-                // window because a <canvas> doesn't receive them unless focused.
-                // window.addEventListener("keydown", (event) => {
-                // if (event.code !== "Space") return;
-                // event.preventDefault(); // stop the page from scrolling on space
-                // if (event.repeat) return; // ignore auto-repeat while held
-                // keyboard.onSelectStart();
-                // });
-                // window.addEventListener("keyup", (event) => {
-                // if (event.code !== "Space") return;
-                // event.preventDefault();
-                // keyboard.onSelectEnd();
-                // });
-                //
-                // window.addEventListener("keydown", (event) => {
-                // if (event.code === "KeyR") {
-                // resetScene();
-                // }
-                // });
 
                 // The XRControllerModelFactory will automatically fetch controller models
                 // that match what the user is holding as closely as possible. The models
@@ -209,71 +167,6 @@
                 //
 
                 window.addEventListener("resize", onWindowResize);
-            }
-
-            function resetScene() {
-                let color = new THREE.Color();
-                let pos = new THREE.Vector3();
-
-                {
-                    // const matrix = new THREE.Matrix4();
-                    // const color = new THREE.Color();
-                    for (let i = 0; i < spheres.count; i++) {
-                        // const x = Math.random() * 4 - 2;
-                        // const y = Math.random() * 4;
-                        // const z = Math.random() * 4 - 2;
-                        const x = 1000;
-                        const y = 1000;
-                        const z = 1000;
-                        // matrix.setPosition(x, y, z);
-                        pos.set(x, y, z);
-                        physics.setMeshPosition(spheres, pos, i);
-
-                        // spheres.setMatrixAt(i, matrix);
-                        spheres.setColorAt(
-                            i,
-                            color.setRGB(0, Math.random(), 0),
-                        );
-                    }
-                    if (spheres.instanceColor)
-                        spheres.instanceColor.needsUpdate = true;
-                }
-
-                {
-                    // const matrix = new THREE.Matrix4();
-                    // const color = new THREE.Color();
-
-                    let index = 0;
-                    for (let level = 0; level < rows; level++) {
-                        const y = level * size + level * spacingY;
-                        let numBoxes = rows - level;
-                        for (let i = 0; i < numBoxes; i++) {
-                            const x =
-                                (i - numBoxes / 2.0) * size +
-                                (i - numBoxes / 2.0) * spacingx;
-                            const z = -1.2;
-
-                            // reset rotation
-                            const body = boxes.userData.physics.body[index];
-                            body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true); // identity = upright
-
-                            // reset position and velocity
-                            pos.set(x, y, z);
-                            physics.setMeshPosition(boxes, pos, index);
-                            boxes.setColorAt(
-                                index,
-                                color.setRGB(
-                                    Math.random() / 2.0 + 0.5,
-                                    0,
-                                    Math.random(),
-                                ),
-                            );
-                            index++;
-                        }
-                        if (boxes.instanceColor)
-                            boxes.instanceColor.needsUpdate = true;
-                    }
-                }
             }
 
             function buildController(data) {
@@ -369,80 +262,29 @@
                 }
 
                 // Spheres
-                {
-                    const geometry = new THREE.IcosahedronGeometry(0.08, 2);
-                    const material = new THREE.MeshLambertMaterial();
 
-                    spheres = new THREE.InstancedMesh(geometry, material, 100);
-                    spheres.instanceMatrix.setUsage(THREE.DynamicDrawUsage); // will be updated every frame
-                    spheres.userData.physics = { mass: 1, restitution: 1.1 };
-                    scene.add(spheres);
+                const geometry = new THREE.IcosahedronGeometry(0.08, 3);
+                const material = new THREE.MeshLambertMaterial();
 
-                    const matrix = new THREE.Matrix4();
-                    const color = new THREE.Color();
+                spheres = new THREE.InstancedMesh(geometry, material, 800);
+                spheres.instanceMatrix.setUsage(THREE.DynamicDrawUsage); // will be updated every frame
+                spheres.userData.physics = { mass: 1, restitution: 1.1 };
+                scene.add(spheres);
 
-                    for (let i = 0; i < spheres.count; i++) {
-                        // const x = Math.random() * 4 - 2;
-                        // const y = Math.random() * 4;
-                        // const z = Math.random() * 4 - 2;
-                        const x = 1000;
-                        const y = 1000;
-                        const z = 1000;
-                        matrix.setPosition(x, y, z);
-                        spheres.setMatrixAt(i, matrix);
-                        spheres.setColorAt(
-                            i,
-                            color.setRGB(0, Math.random(), 0),
-                        );
-                    }
-                }
-                // Boxes
-                {
-                    // let rows = 17;
-                    let total = 0;
-                    for (let i = 1; i <= rows; i++) {
-                        total += i;
-                    }
+                const matrix = new THREE.Matrix4();
+                const color = new THREE.Color();
 
-                    const geometry = new THREE.BoxGeometry(size, size, size);
-                    const material = new THREE.MeshLambertMaterial();
+                for (let i = 0; i < spheres.count; i++) {
+                    const x = Math.random() * 4 - 2;
+                    const y = Math.random() * 4;
+                    const z = Math.random() * 4 - 2;
 
-                    boxes = new THREE.InstancedMesh(geometry, material, total);
-                    boxes.instanceMatrix.setUsage(THREE.DynamicDrawUsage); // will be updated every frame
-                    boxes.userData.physics = {
-                        mass: 3,
-                        restitution: 0.2,
-                    };
-                    scene.add(boxes);
-
-                    const matrix = new THREE.Matrix4();
-                    const color = new THREE.Color();
-
-                    let index = 0;
-                    for (let level = 0; level < rows; level++) {
-                        let height = level * size + level * spacingY;
-                        const y = height;
-                        let numBoxes = rows - level;
-                        for (let i = 0; i < numBoxes; i++) {
-                            const x =
-                                (i - numBoxes / 2.0) * size +
-                                (i - numBoxes / 2.0) * spacingx;
-                            const z = -1.2;
-
-                            matrix.setPosition(x, y, z);
-                            boxes.setMatrixAt(index, matrix);
-                            boxes.setColorAt(
-                                index,
-                                color.setRGB(
-                                    Math.random() / 2.0 + 0.5,
-                                    0,
-                                    Math.random(),
-                                ),
-                            );
-                            // boxes.setColorAt(index, color.setHex(0xffffff * Math.random()));
-                            index++;
-                        }
-                    }
+                    matrix.setPosition(x, y, z);
+                    spheres.setMatrixAt(i, matrix);
+                    spheres.setColorAt(
+                        i,
+                        color.setHex(0xffffff * Math.random()),
+                    );
                 }
 
                 physics.addScene(scene);
@@ -458,9 +300,9 @@
                         count,
                     );
 
-                    velocity.x = (Math.random() - 0.5) * 3;
-                    velocity.y = (Math.random() - 0.5) * 3;
-                    velocity.z = Math.random() - 9 * 1.5;
+                    velocity.x = (Math.random() - 0.5) * 2;
+                    velocity.y = (Math.random() - 0.5) * 2;
+                    velocity.z = Math.random() - 9;
                     velocity.applyQuaternion(controller.quaternion);
 
                     physics.setMeshVelocity(spheres, velocity, count);
@@ -472,11 +314,6 @@
             function animate() {
                 handleController(controller1);
                 handleController(controller2);
-
-                // Mouse shooting: fire from the camera's current view.
-                // camera.getWorldPosition(keyboard.position);
-                // camera.getWorldQuaternion(keyboard.quaternion);
-                // handleController(keyboard);
 
                 renderer.render(scene, camera);
             }
