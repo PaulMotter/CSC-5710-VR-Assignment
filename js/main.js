@@ -16,7 +16,7 @@ let controllerGrip1, controllerGrip2;
 // DONE added boxes
 let room, spheres, boxes, physics;
 
-let rows = 19;
+let rows = 17;
 let size = 0.2;
 let spacingY = 0.0;
 let spacingx = 0.03;
