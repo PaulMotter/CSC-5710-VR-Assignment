@@ -13,5 +13,5 @@ yarn-error.log*
 Thumbs.db
 
 # Note: vendor/ is intentionally NOT ignored.
-vendor/
+
 # It holds the local three.js / Rapier copies the app loads at runtime.
